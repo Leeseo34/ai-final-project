@@ -74,11 +74,21 @@ def 묶기(남김):
 
     return 합계, 건수, 최대
 
+
+def 결과_저장하기(합계):
+    with open("결과.csv", "w", encoding="utf-8-sig", newline="") as 파일:
+        writer = csv.writer(파일)
+        writer.writerow(["분류", "합계"])
+        for 분류 in sorted(합계, key=lambda k: -합계[k]):
+            writer.writerow([분류, 합계[분류]])
+
+
 def 분석하고_출력하기(남김, 설정):
     """분류별 합계 · 건수 · 최댓값과 전체 평균을 화면에 찍는다."""
     단위 = 설정["단위"]
     
     합계, 건수, 최대 = 묶기(남김)
+    결과_저장하기(합계)
 
     print()
     print("[분류별 합계]")
